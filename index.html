@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday JAK ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffe9ec, #fbc2eb);
+    color: #8b174b;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px 100px;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: appear .7s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateX(25px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    margin-bottom: 20px;
+    color: #d4145a;
+}
+
+h2 {
+    margin: 15px 0;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 10px auto;
+}
+
+.emoji {
+    font-size: 55px;
+    margin: 15px;
+}
+
+.card {
+    background: rgba(255,255,255,.78);
+    border: 2px solid white;
+    border-radius: 25px;
+    padding: 30px;
+    width: min(95%, 650px);
+    box-shadow: 0 12px 35px #c94b8050;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff4081, #d4145a);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 15px #d4145a60;
+}
+
+.navigation {
+    position: fixed;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    gap: 15px;
+}
+
+#pageNumber {
+    font-weight: bold;
+    color: #9c174d;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Cake */
+.cake {
+    position: relative;
+    width: 190px;
+    height: 135px;
+    margin: 45px auto 25px;
+}
+
+.cake-top {
+    position: absolute;
+    top: 20px;
+    width: 190px;
+    height: 48px;
+    border-radius: 50%;
+    background: #ffb6c9;
+    border: 3px solid #e95d86;
+    z-index: 2;
+}
+
+.cake-body {
+    position: absolute;
+    top: 43px;
+    width: 190px;
+    height: 85px;
+    border-radius: 10px 10px 25px 25px;
+    background: repeating-linear-gradient(
+        to bottom,
+        #ff7da5 0px,
+        #ff7da5 23px,
+        #fff0f5 23px,
+        #fff0f5 42px
+    );
+    border: 3px solid #e95d86;
+}
+
+.candle {
+    position: absolute;
+    width: 12px;
+    height: 43px;
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0 8px,
+        #ff4081 8px 16px
+    );
+    top: -20px;
+    left: 89px;
+    z-index: 3;
+}
+
+.flame {
+    position: absolute;
+    top: -18px;
+    left: 3px;
+    width: 7px;
+    height: 14px;
+    border-radius: 50%;
+    background: orange;
+    box-shadow: 0 0 18px orange;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    to { transform: scale(.7); }
+}
+
+.cake.cut .cake-top {
+    animation: cutCake .8s forwards;
+}
+
+@keyframes cutCake {
+    to { transform: rotate(-9deg) translateX(-12px); }
+}
+
+.cake.cut .cake-body {
+    background: linear-gradient(90deg, #ff7da5 48%, white 48%, white 52%, #ff7da5 52%);
+}
+
+/* Fireworks */
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.firework {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(.2);
+        opacity: 1;
+        box-shadow: 0 0 5px currentColor;
+    }
+    100% {
+        transform: scale(12);
+        opacity: 0;
+        box-shadow: 0 0 30px currentColor;
+    }
+}
+
+.reason {
+    background: #fff0f5;
+    padding: 12px;
+    border-radius: 15px;
+    margin: 8px;
+    font-size: 16px;
+}
+
+.quiz-option {
+    display: block;
+    width: 90%;
+    max-width: 350px;
+    margin: 10px auto;
+}
+
+#quizResult {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media(max-width: 500px) {
+    .card { padding: 22px 15px; }
+    p { font-size: 16px; }
+    .navigation { gap: 5px; }
+    button { padding: 12px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="fireworks"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+    <div class="card">
+        <div class="emoji">🎂💗🎉</div>
+        <h1>Happy Birthday JAK!</h1>
+        <h2>En Thangoooo! ❤️</h2>
+        <p>
+            Innaiku unakku romba special day, Chellooo! 🥹
+            Unakkaga oru chinna surprise ready pannirukken.
+        </p>
+        <p>Ready ah Mamaaa? 😘</p>
+        <div class="emoji">🫂💋</div>
+        <button onclick="nextPage()">Vaanga mama ❤️</button>
+    </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+    <div class="card">
+        <div class="emoji">💌</div>
+        <h1>Oru Chinna Letter</h1>
+        <h2>En Thangathukuu.. ❤️</h2>
+        <p>
+            Unkooda pesura ovvoru moment-um enakku romba special.
+            Nee sirikkumbothu enakku romba happy ah irukkum.
+            eppaiumea neee serichiteaa santhosama errukanum ..  🥹
+        </p>
+        <p>
+            Un kooda sanda podurathum, pesurathum,
+            sirikkurathum ellame enakku pudikkum. 😘
+        </p>
+        <p>
+            Sila neram unna tease pannuven,
+            sila neram kovapaduven,
+            aana unna love panratha mattum eppavum nirutha maatten.
+            neeyem enna athigama love pannum nu aasa paduran ..
+            eppaiumea enna vittu kudukama en kudaiyea errukanum mama ..
+            life fulllaaaa........ ❤️
+        </p>
+        <p>
+            En life la nee irukkurathu enakku kidaicha
+            azhagana gift, Chellooo! 🫂
+        </p>
+        <div class="emoji">❤️🥹❤️</div>
+    </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+    <div class="card">
+        <div class="emoji">🎂</div>
+        <h1>Cake Time!</h1>
+        <h2>Happy Bithday mamaaaaaa! 🥳</h2>
+        <p>Ippo cake cut pannalama,mamaaa?</p>
+
+        <div class="cake" id="cake">
+            <div class="cake-top"></div>
+            <div class="cake-body"></div>
+            <div class="candle">
+                <div class="flame" id="flame"></div>
+            </div>
+        </div>
+
+        <button onclick="blowCandle()">Blow the Candle 🕯️</button>
+        <button onclick="cutCake()">Cut the Cake 🎂</button>
+
+        <p id="cakeMessage">Un wish enna nu manasukkulla nenachikko! 🥹</p>
+    </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+    <div class="card">
+        <div class="emoji">🎆🎉🎇</div>
+        <h1>Surpriseeee!</h1>
+        <h2>Happy Birthday Mamaaa! ❤️</h2>
+        <p>
+            Innaiku full celebration unakkaga dhaan!
+            Un life full ah happiness irukkanum. 🥰
+        </p>
+        <p>
+            Eppavum ippadiye sirichitte iru, Thangoo!
+            Un dreams ellame nijam aaganum, Chellooo! ✨
+        </p>
+        <button onclick="startFireworks()">Fireworks Again! 🎆</button>
+        <div class="emoji">💗🫂😘</div>
+    </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+    <div class="card">
+        <div class="emoji">😘</div>
+        <h1>Chinna Love Quiz!</h1>
+        <h2>Enna pathi unakku evlo theriyum, Mamaaa? 😜</h2>
+
+        <p>1. Naan unna adhigama enna nu koopiduven?</p>
+        <button class="quiz-option" onclick="answer(1,'Thangoo ❤️')">Thangoo ❤️</button>
+        <button class="quiz-option" onclick="answer(1,'Chelloo 🥹')">Chelloo 🥹</button>
+        <button class="quiz-option" onclick="answer(1,'Mama 😘')">Mama 😘</button>
+
+        <p>2. Naan un mela evlo love vechirukken?</p>
+        <button class="quiz-option" onclick="answer(2,'Romba ❤️')">Romba ❤️</button>
+        <button class="quiz-option" onclick="answer(2,'Alavillaama ❤️')">Alavillaama ❤️</button>
+
+        <p>3. Namma rendu perum eppadi irukkanum?</p>
+        <button class="quiz-option" onclick="answer(3,'Eppavum onna ❤️')">Eppavum onna ❤️</button>
+        <button class="quiz-option" onclick="answer(3,'life fulla dhaan 🫂')">Rendum dhaan 🫂</button>
+
+        <p id="quizResult"></p>
+    </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+    <div class="card">
+        <div class="emoji">🎁💗</div>
+        <h1>24 Reasons Why I Love You</h1>
+
+        <div id="reasons"></div>
+
+        <h2>Thangameaaa! ❤️</h2>
+        <p>
+            Innaiku unakku 23 years complete aaguthu! 🥳
+        </p>
+        <p>
+            Un kooda innum neraya birthdays celebrate pannanum.
+            Neraya memories create pannanum.
+            Neraya sirikkanum, konjam sanda podanum,
+            adhukku apram samadhanam aaganum! 🤭❤️
+        </p>
+        <p>
+            Eppavum en kooda ippadiye iru, Chellooo!
+        </p>
+        <p>
+            Unna evlo love panren nu words la solla mudiyathu,
+            Mamaaa! 🥹💋
+        </p>
+        <h2>Happy Birthday, En Thangoooo! 🎂❤️</h2>
+        <div class="emoji">😘💋🫂</div>
+        <button onclick="startFireworks()">One More Surprise! 🎆</button>
+    </div>
+</section>
+
+<!-- NAVIGATION -->
+<div class="navigation">
+    <button onclick="previousPage()" id="backBtn">⬅ BACK</button>
+    <span id="pageNumber">1 / 6</span>
+    <button onclick="nextPage()" id="nextBtn">NEXT ➜</button>
+</div>
+
+<script>
+let currentPage = 1;
+const totalPages = 6;
+
+function showPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+
+    currentPage = number;
+    document.getElementById("pageNumber").textContent =
+        currentPage + " / " + totalPages;
+
+    document.getElementById("backBtn").style.visibility =
+        currentPage === 1 ? "hidden" : "visible";
+
+    document.getElementById("nextBtn").style.visibility =
+        currentPage === totalPages ? "hidden" : "visible";
+
+    if (number === 4) startFireworks();
+}
+
+function nextPage() {
+    if (currentPage < totalPages) {
+        showPage(currentPage + 1);
+    }
+}
+
+function previousPage() {
+    if (currentPage > 1) {
+        showPage(currentPage - 1);
+    }
+}
+
+// Candle
+function blowCandle() {
+    document.getElementById("flame").style.display = "none";
+    document.getElementById("cakeMessage").textContent =
+        "Yayyyy! Candle off aayiduchu! Happy Birthday Thangoo! 🥳❤️";
+}
+
+// Cake cutting
+function cutCake() {
+    document.getElementById("cake").classList.add("cut");
+    document.getElementById("cakeMessage").textContent =
+        "Yayyyyy! Cake cut panniyachu! Ummaaaaa Chellooo! 😘🎂";
+    startFireworks();
+}
+
+// Fireworks
+function startFireworks() {
+    const container = document.getElementById("fireworks");
+    const colors = ["#ff4081", "#ffd700", "#9b59b6", "#ff6347", "#00bfff"];
+
+    for (let i = 0; i < 35; i++) {
+        const firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.left = Math.random() * 100 + "vw";
+        firework.style.top = Math.random() * 85 + "vh";
+        firework.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        container.appendChild(firework);
+
+        setTimeout(() => firework.remove(), 1600);
+    }
+}
+
+// Quiz
+let answered = new Set();
+
+function answer(question, choice) {
+    answered.add(question);
+
+    if (answered.size === 3) {
+        document.getElementById("quizResult").textContent =
+            "Correct answer ellame! Namma love-ku full marks! 🥹❤️😘";
+    } else {
+        document.getElementById("quizResult").textContent =
+            "Awww! Next question answer pannunga Mamaaa! 💗";
+    }
+}
+
+// 24 reasons
+const reasonList = [
+    "Un smile 🥹",
+    "Un voice 😘",
+    "Un cute kovam 🤭",
+    "Un caring ❤️",
+    "Un sirippu 🥰",
+    "Enna tease panrathu 😜",
+    "En kooda pesurathu 💗",
+    "Enna sirikka vaikkurathu 😂",
+    "Un affection 🫂",
+    "Un cuteness 💕",
+    "Un patience ❤️",
+    "Un honesty 🥹",
+    "Un efforts 💗",
+    "Un kindness 😘",
+    "Un presence 🫶",
+    "Un messages 💌",
+    "Un calls 📞",
+    "Un silly talks 🤭",
+    "Un happiness 😊",
+    "Un support ❤️",
+    "Un hugs 🫂",
+    "Un kisses 😘",
+    "Nee nee ah irukkurathu 💗",
+    "En life la nee irukkurathu! 🥹❤️"
+];
+
+document.getElementById("reasons").innerHTML =
+    reasonList.map((reason, index) =>
+        `<div class="reason">${index + 1}. ${reason}</div>`
+    ).join("");
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = ["❤️", "💕", "💗", "💖"][Math.floor(Math.random() * 4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 600);
+
+showPage(1);
+</script>
+
+</body>
+</html>
